@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPT & HCPCS Modifier Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-base: #0d1117;
+    --bg-surface: #161b22;
+    --bg-elevated: #1c2128;
+    --bg-hover: #21262d;
+    --border: #30363d;
+    --border-subtle: #21262d;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --text-muted: #6e7681;
+    --accent-blue: #58a6ff;
+    --accent-blue-bg: rgba(88,166,255,0.1);
+    --accent-teal: #39d353;
+    --accent-teal-bg: rgba(57,211,83,0.1);
+    --accent-amber: #e3b341;
+    --accent-amber-bg: rgba(227,179,65,0.1);
+    --accent-coral: #f78166;
+    --accent-coral-bg: rgba(247,129,102,0.1);
+    --accent-purple: #d2a8ff;
+    --accent-purple-bg: rgba(210,168,255,0.1);
+    --accent-gray: #8b949e;
+    --accent-gray-bg: rgba(139,148,158,0.1);
+  }
+
+  body {
+    background: var(--bg-base);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  .noise {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 200px;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  header {
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2rem;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .title-group {}
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--accent-blue);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  h1 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+
+  h1 span {
+    color: var(--accent-blue);
+  }
+
+  .subtitle {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+  }
+
+  .stat-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    padding-top: 4px;
+  }
+
+  .stat-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+
+  .stat-pill strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .search-wrap {
+    flex: 1;
+    min-width: 220px;
+    position: relative;
+  }
+
+  .search-wrap svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 9px 12px 9px 38px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  input[type="text"]:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(88,166,255,0.12);
+  }
+
+  input[type="text"]::placeholder { color: var(--text-muted); }
+
+  .filter-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .fbtn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 13px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .fbtn:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+  .fbtn.active-blue   { background: var(--accent-blue-bg);   color: var(--accent-blue);   border-color: rgba(88,166,255,0.3); }
+  .fbtn.active-teal   { background: var(--accent-teal-bg);   color: var(--accent-teal);   border-color: rgba(57,211,83,0.3); }
+  .fbtn.active-amber  { background: var(--accent-amber-bg);  color: var(--accent-amber);  border-color: rgba(227,179,65,0.3); }
+  .fbtn.active-gray   { background: var(--accent-gray-bg);   color: var(--accent-gray);   border-color: rgba(139,148,158,0.3); }
+  .fbtn.active-coral  { background: var(--accent-coral-bg);  color: var(--accent-coral);  border-color: rgba(247,129,102,0.3); }
+  .fbtn.active-purple { background: var(--accent-purple-bg); color: var(--accent-purple); border-color: rgba(210,168,255,0.3); }
+
+  .table-wrap {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  thead tr {
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 10px 14px;
+    text-align: left;
+  }
+
+  th:nth-child(1) { width: 11%; }
+  th:nth-child(2) { width: 22%; }
+  th:nth-child(3) { width: 46%; }
+  th:nth-child(4) { width: 21%; }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border-subtle);
+    transition: background 0.1s;
+  }
+
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--bg-hover); }
+
+  td {
+    padding: 11px 14px;
+    vertical-align: top;
+    font-size: 13.5px;
+  }
+
+  .abbr-cell {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-blue);
+  }
+
+  .full-cell {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .def-cell {
+    font-size: 13px;
+    color: var(--text-primary);
+    line-height: 1.6;
+  }
+
+  mark {
+    background: rgba(227,179,65,0.3);
+    color: var(--accent-amber);
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .badge-blue   { background: var(--accent-blue-bg);   color: var(--accent-blue);   border: 1px solid rgba(88,166,255,0.2); }
+  .badge-teal   { background: var(--accent-teal-bg);   color: var(--accent-teal);   border: 1px solid rgba(57,211,83,0.2); }
+  .badge-amber  { background: var(--accent-amber-bg);  color: var(--accent-amber);  border: 1px solid rgba(227,179,65,0.2); }
+  .badge-gray   { background: var(--accent-gray-bg);   color: var(--accent-gray);   border: 1px solid rgba(139,148,158,0.2); }
+  .badge-coral  { background: var(--accent-coral-bg);  color: var(--accent-coral);  border: 1px solid rgba(247,129,102,0.2); }
+  .badge-purple { background: var(--accent-purple-bg); color: var(--accent-purple); border: 1px solid rgba(210,168,255,0.2); }
+
+  .no-results {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .no-results .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+
+  footer {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .count-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .count-label span { color: var(--accent-blue); }
+
+  .legend {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .legend-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  @media (max-width: 700px) {
+    h1 { font-size: 1.3rem; }
+    th:nth-child(2), td:nth-child(2) { display: none; }
+    th:nth-child(1) { width: 18%; }
+    th:nth-child(3) { width: 56%; }
+    th:nth-child(4) { width: 26%; }
+  }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="container">
+
+  <header>
+    <div class="header-top">
+      <div class="title-group">
+        <p class="eyebrow">Medical Coding Reference · 2026</p>
+        <h1>CPT &amp; HCPCS Modifier <span>Reference</span></h1>
+        <p class="subtitle">Searchable lookup of the most-used CPT (Level I) and HCPCS (Level II) modifiers, with plain-language usage rules. Verify against the current NCCI manual and your payer policies before billing.</p>
+      </div>
+      <div class="stat-pills">
+        <div class="stat-pill"><strong id="totalCount">0</strong> terms</div>
+        <div class="stat-pill"><strong id="catCount">0</strong> categories</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="search-wrap">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Search abbreviations, terms, or definitions…" oninput="filterTable()" />
+    </div>
+  </div>
+
+  <div class="filter-bar" id="filterBar" role="group" aria-label="Filter by category">
+    <button class="fbtn active-blue" data-cat="all" onclick="setFilter('all', this)">All categories</button>
+    <button class="fbtn" data-cat="E/M &amp; Visit" onclick="setFilter('E/M &amp; Visit', this)">E/M &amp; Visit</button>
+    <button class="fbtn" data-cat="Surgical &amp; Global" onclick="setFilter('Surgical &amp; Global', this)">Surgical &amp; Global</button>
+    <button class="fbtn" data-cat="Distinct Service" onclick="setFilter('Distinct Service', this)">Distinct Service</button>
+    <button class="fbtn" data-cat="Anatomic &amp; Laterality" onclick="setFilter('Anatomic &amp; Laterality', this)">Anatomic &amp; Laterality</button>
+    <button class="fbtn" data-cat="Component &amp; Coverage" onclick="setFilter('Component &amp; Coverage', this)">Component &amp; Coverage</button>
+    <button class="fbtn" data-cat="Therapy &amp; Drug" onclick="setFilter('Therapy &amp; Drug', this)">Therapy &amp; Drug</button>
+  </div>
+
+  <div class="table-wrap">
+    <table aria-label="Reference terminology">
+      <thead>
+        <tr>
+          <th>Abbr.</th>
+          <th>Full term</th>
+          <th>Definition</th>
+          <th>Category</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+    <div id="noResults" class="no-results" style="display:none">
+      <div class="icon">⌀</div>
+      No matching terms found. Try a different search or clear the filter.
+    </div>
+  </div>
+
+  <footer>
+    <p class="count-label" id="countLabel">Showing <span id="shownCount">0</span> of <span id="ofCount">0</span> terms</p>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot" style="background:var(--accent-blue)"></span>E/M &amp; Visit</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--accent-teal)"></span>Surgical &amp; Global</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--accent-coral)"></span>Distinct Service</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--accent-gray)"></span>Anatomic &amp; Laterality</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--accent-amber)"></span>Component &amp; Coverage</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--accent-purple)"></span>Therapy &amp; Drug</div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+const terms = [
+  {
+    "abbr": "24",
+    "full": "Unrelated E/M during postoperative period",
+    "def": "Append to an E/M service performed by the same physician during another procedure's global period when the visit is unrelated to the original surgery.",
+    "cat": "E/M & Visit"
+  },
+  {
+    "abbr": "25",
+    "full": "Significant, separately identifiable E/M",
+    "def": "Used when a significant, separate E/M service is performed on the same day as a minor procedure or other service. The E/M must go beyond the routine pre/post work of the procedure and be supported by documentation. Heavily audited.",
+    "cat": "E/M & Visit"
+  },
+  {
+    "abbr": "27",
+    "full": "Multiple outpatient hospital E/M encounters",
+    "def": "Reports more than one outpatient hospital E/M encounter for the same patient on the same date, in different facility departments.",
+    "cat": "E/M & Visit"
+  },
+  {
+    "abbr": "57",
+    "full": "Decision for surgery",
+    "def": "Append to the E/M service at which the decision to perform a major (90-day global) surgery was made, typically the day before or day of the procedure.",
+    "cat": "E/M & Visit"
+  },
+  {
+    "abbr": "95",
+    "full": "Synchronous telemedicine, audio-video",
+    "def": "Identifies a service delivered in real time over interactive audio and video telecommunication.",
+    "cat": "E/M & Visit"
+  },
+  {
+    "abbr": "93",
+    "full": "Synchronous telemedicine, audio-only",
+    "def": "Identifies a real-time service delivered by audio only when video is unavailable or declined, for services where audio-only is permitted.",
+    "cat": "E/M & Visit"
+  },
+  {
+    "abbr": "AI",
+    "full": "Principal physician of record",
+    "def": "Appended by the admitting/principal physician on the initial inpatient or observation visit to distinguish them from consultants billing the same code set.",
+    "cat": "E/M & Visit"
+  },
+  {
+    "abbr": "FS",
+    "full": "Split or shared E/M visit",
+    "def": "Identifies an E/M visit shared between a physician and a non-physician practitioner in the same group, where billing follows substantive-portion rules.",
+    "cat": "E/M & Visit"
+  },
+  {
+    "abbr": "FQ",
+    "full": "Audio-only behavioral health",
+    "def": "Indicates a behavioral or mental health service furnished using audio-only telecommunication.",
+    "cat": "E/M & Visit"
+  },
+  {
+    "abbr": "FR",
+    "full": "Supervising practitioner via audio-video",
+    "def": "Indicates the supervising practitioner was present through real-time two-way audio-video technology rather than physically on site.",
+    "cat": "E/M & Visit"
+  },
+  {
+    "abbr": "22",
+    "full": "Increased procedural services",
+    "def": "Reports work substantially greater than typically required for the procedure. Requires documentation describing the additional effort, time, or complexity.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "47",
+    "full": "Anesthesia by surgeon",
+    "def": "Indicates the operating surgeon personally administered regional or general anesthesia. Not used with the anesthesia code set itself.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "51",
+    "full": "Multiple procedures",
+    "def": "Identifies the second and subsequent procedures performed at the same session. Add-on codes and 51-exempt codes are excluded. Triggers multiple-procedure payment reduction.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "52",
+    "full": "Reduced services",
+    "def": "Used when a service is partially reduced or eliminated at the provider's discretion, without changing the code.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "53",
+    "full": "Discontinued procedure",
+    "def": "Reports a procedure the physician terminated after it began, usually because of risk to the patient's wellbeing. For physician (not facility) reporting.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "54",
+    "full": "Surgical care only",
+    "def": "Used when one provider performs the surgery and another handles pre- and/or postoperative care. Splits the global package.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "55",
+    "full": "Postoperative management only",
+    "def": "Reports postoperative care provided by a different physician than the one who performed the surgery.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "56",
+    "full": "Preoperative management only",
+    "def": "Reports preoperative care provided by a different physician than the one who performed the surgery.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "58",
+    "full": "Staged or related procedure",
+    "def": "For a planned, staged, or more extensive related procedure performed during the postoperative period of the first. Starts a new global period.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "62",
+    "full": "Two surgeons (co-surgeons)",
+    "def": "Two surgeons act as primary surgeon for distinct parts of one procedure. Append to the same code by each surgeon. Payable only when the code's co-surgery indicator allows.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "63",
+    "full": "Procedure on infant under 4 kg",
+    "def": "Indicates the procedure was performed on a neonate or infant weighing less than 4 kg, reflecting added complexity.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "66",
+    "full": "Surgical team",
+    "def": "Identifies a procedure requiring a coordinated team of several physicians, often with specialized equipment.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "73",
+    "full": "Discontinued ASC procedure before anesthesia",
+    "def": "Facility/ASC modifier for an outpatient procedure halted before anesthesia was administered.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "74",
+    "full": "Discontinued ASC procedure after anesthesia",
+    "def": "Facility/ASC modifier for an outpatient procedure halted after anesthesia was administered or the procedure started.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "76",
+    "full": "Repeat procedure, same physician",
+    "def": "The same physician repeats a procedure or service after the original, on the same day.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "77",
+    "full": "Repeat procedure, different physician",
+    "def": "A different physician repeats a procedure or service originally performed by another.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "78",
+    "full": "Unplanned return to OR, related",
+    "def": "Unplanned return to the operating/procedure room by the same physician for a related procedure during the postoperative period. Does not reset the global period.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "79",
+    "full": "Unrelated procedure, postoperative period",
+    "def": "An unrelated procedure performed by the same physician during another procedure's postoperative period. Starts a new global period.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "80",
+    "full": "Assistant surgeon",
+    "def": "Reports a surgeon assisting during the operation. Payable only when the procedure's assistant-surgeon indicator permits.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "81",
+    "full": "Minimum assistant surgeon",
+    "def": "Reports minimal surgical assistance, less than a full assistant's involvement.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "82",
+    "full": "Assistant surgeon (no resident available)",
+    "def": "Assistant surgeon used in a teaching setting when a qualified resident is not available.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "AS",
+    "full": "PA/NP/CNS as assistant at surgery",
+    "def": "Identifies a physician assistant, nurse practitioner, or clinical nurse specialist serving as the assistant at surgery; typically paid at a reduced rate.",
+    "cat": "Surgical & Global"
+  },
+  {
+    "abbr": "59",
+    "full": "Distinct procedural service",
+    "def": "Unbundles two procedures NCCI would otherwise consider one. Use only when no more specific modifier applies, and only for a different site, separate encounter, or other defined non-overlap. A different diagnosis alone does not justify it.",
+    "cat": "Distinct Service"
+  },
+  {
+    "abbr": "XE",
+    "full": "Separate encounter",
+    "def": "A more selective replacement for 59 indicating the services occurred during distinct patient encounters.",
+    "cat": "Distinct Service"
+  },
+  {
+    "abbr": "XP",
+    "full": "Separate practitioner",
+    "def": "A more selective replacement for 59 indicating the services were performed by different practitioners.",
+    "cat": "Distinct Service"
+  },
+  {
+    "abbr": "XS",
+    "full": "Separate structure",
+    "def": "A more selective replacement for 59 indicating the services were performed on different organs or anatomic structures.",
+    "cat": "Distinct Service"
+  },
+  {
+    "abbr": "XU",
+    "full": "Unusual non-overlapping service",
+    "def": "A more selective replacement for 59 for a service that does not overlap the usual components of the main service. Never combine an X modifier with 59 on the same line.",
+    "cat": "Distinct Service"
+  },
+  {
+    "abbr": "91",
+    "full": "Repeat clinical diagnostic lab test",
+    "def": "Reports a lab test legitimately repeated on the same day to obtain serial results, not a re-run for confirmation or equipment error.",
+    "cat": "Distinct Service"
+  },
+  {
+    "abbr": "99",
+    "full": "Multiple modifiers",
+    "def": "Signals that two or more modifiers are needed to fully describe a service. Do not bill with the 26 and TC split on the same line per many payers.",
+    "cat": "Distinct Service"
+  },
+  {
+    "abbr": "50",
+    "full": "Bilateral procedure",
+    "def": "Reports the same procedure performed on both sides in one session. Payer rules differ on one-line (50) vs. two-line (RT/LT) billing.",
+    "cat": "Anatomic & Laterality"
+  },
+  {
+    "abbr": "LT",
+    "full": "Left side",
+    "def": "Identifies a procedure performed on the left side of the body. Some payers require RT/LT on separate lines instead of modifier 50.",
+    "cat": "Anatomic & Laterality"
+  },
+  {
+    "abbr": "RT",
+    "full": "Right side",
+    "def": "Identifies a procedure performed on the right side of the body.",
+    "cat": "Anatomic & Laterality"
+  },
+  {
+    "abbr": "E1-E4",
+    "full": "Eyelids",
+    "def": "Specify the eyelid treated: E1 upper left, E2 lower left, E3 upper right, E4 lower right.",
+    "cat": "Anatomic & Laterality"
+  },
+  {
+    "abbr": "FA, F1-F9",
+    "full": "Fingers",
+    "def": "Identify the specific digit on the hand. FA is left thumb; F1 through F9 cover the remaining fingers across both hands.",
+    "cat": "Anatomic & Laterality"
+  },
+  {
+    "abbr": "TA, T1-T9",
+    "full": "Toes",
+    "def": "Identify the specific digit on the foot. TA is left great toe; T1 through T9 cover the remaining toes across both feet.",
+    "cat": "Anatomic & Laterality"
+  },
+  {
+    "abbr": "LC",
+    "full": "Left circumflex coronary artery",
+    "def": "Identifies a procedure performed in the left circumflex coronary artery.",
+    "cat": "Anatomic & Laterality"
+  },
+  {
+    "abbr": "LD",
+    "full": "Left anterior descending artery",
+    "def": "Identifies a procedure performed in the left anterior descending coronary artery.",
+    "cat": "Anatomic & Laterality"
+  },
+  {
+    "abbr": "LM",
+    "full": "Left main coronary artery",
+    "def": "Identifies a procedure performed in the left main coronary artery.",
+    "cat": "Anatomic & Laterality"
+  },
+  {
+    "abbr": "RC",
+    "full": "Right coronary artery",
+    "def": "Identifies a procedure performed in the right coronary artery.",
+    "cat": "Anatomic & Laterality"
+  },
+  {
+    "abbr": "RI",
+    "full": "Ramus intermedius artery",
+    "def": "Identifies a procedure performed in the ramus intermedius coronary artery.",
+    "cat": "Anatomic & Laterality"
+  },
+  {
+    "abbr": "26",
+    "full": "Professional component",
+    "def": "Reports only the physician work (interpretation, supervision) of a service that has both professional and technical parts, such as imaging.",
+    "cat": "Component & Coverage"
+  },
+  {
+    "abbr": "TC",
+    "full": "Technical component",
+    "def": "Reports only the equipment, supplies, and technician portion of a service, billed by the facility owning the equipment.",
+    "cat": "Component & Coverage"
+  },
+  {
+    "abbr": "32",
+    "full": "Mandated services",
+    "def": "Identifies a service required by a third party such as a payer, government body, or court.",
+    "cat": "Component & Coverage"
+  },
+  {
+    "abbr": "GA",
+    "full": "Waiver of liability on file",
+    "def": "An ABN was issued because the service may be denied as not reasonable and necessary. Signals the patient may be billed if Medicare denies.",
+    "cat": "Component & Coverage"
+  },
+  {
+    "abbr": "GX",
+    "full": "Voluntary notice of liability",
+    "def": "A voluntary ABN was issued for a service that is statutorily excluded or not a Medicare benefit.",
+    "cat": "Component & Coverage"
+  },
+  {
+    "abbr": "GY",
+    "full": "Statutorily excluded",
+    "def": "Item or service is statutorily excluded or not a defined Medicare benefit; used to generate a denial for secondary billing.",
+    "cat": "Component & Coverage"
+  },
+  {
+    "abbr": "GZ",
+    "full": "Expected denial, no ABN",
+    "def": "Service is expected to be denied as not reasonable and necessary and no ABN was obtained. The patient cannot be billed.",
+    "cat": "Component & Coverage"
+  },
+  {
+    "abbr": "GC",
+    "full": "Resident under teaching physician",
+    "def": "Part of the service was performed by a resident under the direction of a teaching physician who meets supervision requirements.",
+    "cat": "Component & Coverage"
+  },
+  {
+    "abbr": "GE",
+    "full": "Resident, primary care exception",
+    "def": "Service performed by a resident without the teaching physician present, under the primary care exception rules.",
+    "cat": "Component & Coverage"
+  },
+  {
+    "abbr": "Q5",
+    "full": "Substitute physician, reciprocal billing",
+    "def": "Service furnished by a substitute physician under a reciprocal billing arrangement.",
+    "cat": "Component & Coverage"
+  },
+  {
+    "abbr": "Q6",
+    "full": "Substitute physician, fee-for-time",
+    "def": "Service furnished by a substitute physician under a locum tenens (fee-for-time) arrangement.",
+    "cat": "Component & Coverage"
+  },
+  {
+    "abbr": "KX",
+    "full": "Medical policy requirements met",
+    "def": "Attests that documented requirements in the applicable policy are met, such as exceeding the annual therapy threshold while remaining medically necessary.",
+    "cat": "Component & Coverage"
+  },
+  {
+    "abbr": "GN",
+    "full": "Speech-language pathology plan",
+    "def": "Indicates the service was delivered under an outpatient speech-language pathology plan of care.",
+    "cat": "Therapy & Drug"
+  },
+  {
+    "abbr": "GO",
+    "full": "Occupational therapy plan",
+    "def": "Indicates the service was delivered under an outpatient occupational therapy plan of care.",
+    "cat": "Therapy & Drug"
+  },
+  {
+    "abbr": "GP",
+    "full": "Physical therapy plan",
+    "def": "Indicates the service was delivered under an outpatient physical therapy plan of care.",
+    "cat": "Therapy & Drug"
+  },
+  {
+    "abbr": "CQ",
+    "full": "PTA-furnished service",
+    "def": "Identifies an outpatient PT service furnished in whole or in part by a physical therapist assistant. Medicare pays affected units at a reduced rate.",
+    "cat": "Therapy & Drug"
+  },
+  {
+    "abbr": "CO",
+    "full": "OTA-furnished service",
+    "def": "Identifies an outpatient OT service furnished in whole or in part by an occupational therapy assistant, with a payment reduction on affected units.",
+    "cat": "Therapy & Drug"
+  },
+  {
+    "abbr": "JW",
+    "full": "Drug amount discarded",
+    "def": "Reports the amount of a single-use drug or biological that was discarded and not administered. Enforced as a hard-stop edit.",
+    "cat": "Therapy & Drug"
+  },
+  {
+    "abbr": "JZ",
+    "full": "Zero drug discarded",
+    "def": "Attests that no amount of the drug was discarded. Required on applicable single-use drug claims when there is no waste.",
+    "cat": "Therapy & Drug"
+  },
+  {
+    "abbr": "GT",
+    "full": "Telehealth via audio-video",
+    "def": "Identifies telehealth delivered via interactive audio-video, used chiefly on institutional claims.",
+    "cat": "Therapy & Drug"
+  }
+];
+
+const catBadge = {
+  "E/M & Visit": "badge-blue",
+  "Surgical & Global": "badge-teal",
+  "Distinct Service": "badge-coral",
+  "Anatomic & Laterality": "badge-gray",
+  "Component & Coverage": "badge-amber",
+  "Therapy & Drug": "badge-purple"
+};
+
+const catActiveClass = {
+  "all": "active-blue",
+  "E/M & Visit": "active-blue",
+  "Surgical & Global": "active-teal",
+  "Distinct Service": "active-coral",
+  "Anatomic & Laterality": "active-gray",
+  "Component & Coverage": "active-amber",
+  "Therapy & Drug": "active-purple"
+};
+
+let currentFilter = "all";
+document.getElementById("totalCount").textContent = terms.length;
+document.getElementById("ofCount").textContent = terms.length;
+document.getElementById("catCount").textContent = Object.keys(catBadge).length;
+
+function highlight(text, query) {
+  if (!query) return escHtml(text);
+  const re = new RegExp('(' + query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  return escHtml(text).replace(re, '<mark>$1</mark>');
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function renderTable(data, q) {
+  const tbody = document.getElementById("tableBody");
+  const noResults = document.getElementById("noResults");
+  tbody.innerHTML = "";
+  document.getElementById("shownCount").textContent = data.length;
+  document.getElementById("ofCount").textContent = terms.length;
+  if (data.length === 0) {
+    noResults.style.display = "block";
+    return;
+  }
+  noResults.style.display = "none";
+  const frag = document.createDocumentFragment();
+  data.forEach(t => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td class="abbr-cell">${highlight(t.abbr, q)}</td>
+      <td class="full-cell">${highlight(t.full, q)}</td>
+      <td class="def-cell">${highlight(t.def, q)}</td>
+      <td><span class="badge ${catBadge[t.cat]}">${escHtml(t.cat)}</span></td>
+    `;
+    frag.appendChild(tr);
+  });
+  tbody.appendChild(frag);
+}
+
+function filterTable() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const filtered = terms.filter(t => {
+    const matchCat = currentFilter === "all" || t.cat === currentFilter;
+    const matchSearch = !q ||
+      t.abbr.toLowerCase().includes(q) ||
+      t.full.toLowerCase().includes(q) ||
+      t.def.toLowerCase().includes(q) ||
+      t.cat.toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+  renderTable(filtered, q);
+}
+
+function setFilter(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll(".fbtn").forEach(b => {
+    b.className = "fbtn";
+  });
+  btn.classList.add(catActiveClass[cat] || "active-blue");
+  filterTable();
+}
+
+renderTable(terms, "");
+</script>
+</body>
+</html>
